@@ -1,0 +1,204 @@
+# ============================================================
+#   CheckHacks Configuration
+#   Author: Heckers
+# ============================================================
+
+# Prefix shown before every plugin message (MiniMessage format)
+prefix: "<yellow>[CheckHacks] <gray>"
+
+# ============================================================
+#   DETECTION MODES
+# ============================================================
+# METEOR    - Meteor Client intercepts the packet and sends the
+#             raw key string back. DETECTED if response == key.
+# TRANSLATE - Uses a translate component with a unique fallback.
+#             DETECTED if the client returns anything other than
+#             the fallback (meaning it resolved the translation).
+# KEYBIND   - Uses a keybind component. DETECTED if the response
+#             differs from the raw key string (client resolved it
+#             to a human-readable name like "W").
+# ============================================================
+
+# ============================================================
+#   BUILT-IN METEOR ADDON DETECTIONS
+#   Trouser Streak and Glazed are included below in the hacks
+#   section. They use TRANSLATE mode — the addon's lang strings
+#   only resolve if the addon jar is in the client's mods folder.
+#
+#   To add more addons: find the addon's en_us.json and look for
+#   keys like "addon.NAMESPACE.name" or "module.NAMESPACE.X.description".
+#   Set mode: TRANSLATE.
+# ============================================================
+hacks:
+  meteor-client:
+    display-name: "Meteor Client"
+    key: "key.meteor-client.open-gui"
+    mode: METEOR
+  freecam:
+    display-name: "Freecam"
+    key: "key.freecam.toggle"
+    mode: KEYBIND
+  wurst:
+    display-name: "Wurst Client"
+    key: "key.wurst.zoom"
+    mode: KEYBIND
+  world-downloader:
+    display-name: "World Downloader"
+    key: "key.wdl.startStop"
+    mode: TRANSLATE
+  autoclicker-fabric:
+    display-name: "AutoClicker (Fabric)"
+    key: "autoclicker-fabric.hud.holding"
+    mode: TRANSLATE
+  antiafk:
+    display-name: "AntiAFK"
+    key: "key.antiafk.toggle"
+    mode: TRANSLATE
+  auto-clicker-mc:
+    display-name: "Auto Clicker (p1k0chu)"
+    key: "key.auto-clicker_.toggle"
+    mode: KEYBIND
+  baritone:
+    display-name: "Baritone"
+    key: "key.baritone.pathToggle"
+    mode: TRANSLATE
+
+  # ─── Meteor Client Addons ───────────────────────────────────────────────────
+  # These use TRANSLATE mode: the key only resolves on the client if the
+  # addon's lang file is loaded. DETECTED if response != fallback.
+  #
+  # HOW THE KEYS WORK:
+  #   Meteor addons register translations like "addon.NAMESPACE.name" and
+  #   "module.NAMESPACE.ModuleName.description" in their en_us.json.
+  #   A vanilla client has no such keys -> returns our fallback -> NOT_DETECTED.
+  #   A client with the addon loaded -> translates the key -> DETECTED.
+  #
+  # ── Trouser Streak (by etianl) ──────────────────────────────────────────────
+  trouser-streak:
+    display-name: "Trouser Streak"
+    key: "addon.trouser-streak.name"
+    mode: TRANSLATE
+  trouser-streak-newchunks:
+    display-name: "Trouser Streak (NewerNewChunks)"
+    key: "module.trouser-streak.NewerNewChunks.description"
+    mode: TRANSLATE
+  trouser-streak-anhero:
+    display-name: "Trouser Streak (AnHero)"
+    key: "module.trouser-streak.AnHero.description"
+    mode: TRANSLATE
+  # ── Glazed (by realnnpg, DonutSMP-focused) ─────────────────────────────────
+  glazed:
+    display-name: "Glazed"
+    key: "addon.glazed.name"
+    mode: TRANSLATE
+  glazed-ahsniper:
+    display-name: "Glazed (AH Sniper)"
+    key: "module.glazed.AhSniper.description"
+    mode: TRANSLATE
+  glazed-autosell:
+    display-name: "Glazed (Auto Sell)"
+    key: "module.glazed.AutoSell.description"
+    mode: TRANSLATE
+
+# ============================================================
+#   DEFAULT HACKS CHECKED BY /checkhacks <player>
+# ============================================================
+default-check-hacks:
+  - meteor-client
+  - freecam
+  - wurst
+  - world-downloader
+  - autoclicker-fabric
+  - antiafk
+  - auto-clicker-mc
+  - baritone
+  # Addon detections are NOT in the default list.
+  # Use them manually:  /checkhacks <player> trouser-streak,glazed
+  # Or add them here to always check them.
+
+# ============================================================
+#   AUTO CHECK ON JOIN
+#   Automatically runs a check when a player joins the server.
+#   only-first-join: true  -> only check players who never
+#                             joined before
+# ============================================================
+auto-check-on-join:
+  enabled: false
+  only-first-join: false
+  hacks:
+    - meteor-client
+    - freecam
+    - wurst
+    - world-downloader
+    - autoclicker-fabric
+    - antiafk
+    - auto-clicker-mc
+    - baritone
+
+# ============================================================
+#   MESSAGES
+#   Supports MiniMessage format and the {prefix} placeholder.
+#   Per-message placeholders are listed in comments below.
+# ============================================================
+messages:
+  # {player}
+  no-permission: "{prefix}<red>You don't have permission to do this."
+  # {player}
+  player-not-found: "{prefix}<red>Player <white>{player} <red>not found."
+  # {player}
+  already-checking: "{prefix}<yellow>{player} <white>is already being checked."
+  # {player}
+  check-started: "{prefix}<white>Starting check on <yellow>{player}<white>..."
+  # {player}
+  check-complete: "{prefix}<white>Check complete for <yellow>{player}<white>:"
+  # {player}
+  check-timeout: "{prefix}<yellow>{player} <white>did not respond — marked as <red>PROTECTED<white>."
+  reload-done: "{prefix}<green>Configuration reloaded successfully."
+  # {player}
+  join-check: "{prefix}<gray>Auto-checking <yellow>{player} <gray>on join..."
+  # {hack}
+  invalid-hack: "{prefix}<red>Unknown hack: <white>{hack}"
+  # {player}, {hack}, {duration}
+  ban-success: "{prefix}<white>Banned <yellow>{player} <white>for <yellow>{duration} <white>— <gray>{hack}<white>."
+  # {player}
+  ban-not-online: "{prefix}<red>Player <white>{player} <red>is not online."
+  invalid-duration: "{prefix}<red>Invalid duration. Use e.g. <white>7d<red>, <white>24h<red>, <white>30m<red>, <white>1d12h<red> or <white>permanent<red>."
+
+# ============================================================
+#   DISCORD WEBHOOK
+#   Sends an embed to a Discord channel when a check finishes.
+#   Placeholders in message: &name& &checker& &reason&
+#                            &hacks& &results&
+# ============================================================
+discord:
+  enabled: false
+  webhook-url: "https://discord.com/api/webhooks/CHANGE_ME"
+  # Color as decimal integer (16776960 = yellow)
+  embed-color: 16776960
+  message: "**Player:** &name&\n**Checked by:** &checker&\n**Reason:** &reason&\n**Hacks checked:** &hacks&\n**Results:**\n&results&"
+
+# ============================================================
+#   BAN SYSTEM
+#   Automatically bans a player when a hack is detected.
+#
+#   duration: "permanent"  -> permanent ban
+#             "7d"         -> 7 days
+#             "24h"        -> 24 hours
+#             "30m"        -> 30 minutes
+#             Combinations like "1d12h" are also supported.
+#
+#   reason placeholders: {player}, {hack}
+# ============================================================
+ban:
+  enabled: false
+  duration: "7d"
+  reason: "Cheating - detected {hack}"
+
+# ============================================================
+#   TIMING
+#   timeout-ticks:      Ticks before a batch is marked PROTECTED
+#                       if the player does not respond (20 ticks = 1 second).
+#   between-sign-ticks: Delay between consecutive sign batches.
+# ============================================================
+timeout-ticks: 200
+between-sign-ticks: 20

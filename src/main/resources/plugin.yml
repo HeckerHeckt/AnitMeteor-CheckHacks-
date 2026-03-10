@@ -1,0 +1,43 @@
+name: CheckHacks
+version: 1.0.0
+main: me.heckers.checkHacks.CheckHacksPlugin
+api-version: '1.21'
+description: Detects client-side hacks and mods via the Sign Translation Vulnerability.
+authors: [Heckers]
+softdepend:
+  - PlaceholderAPI
+commands:
+  checkhacks:
+    description: CheckHacks main command.
+    usage: |
+      /checkhacks <player> [hack1,hack2,...]
+      /checkhacks ban <player> <hack> <duration|permanent>
+      /checkhacks reload
+    permission: checkhacks.use
+  chreload:
+    description: Reload the CheckHacks configuration (alias).
+    usage: /chreload
+    permission: checkhacks.reload
+permissions:
+  checkhacks.check:
+    description: Use /checkhacks <player> to run a check.
+    default: op
+  checkhacks.ban:
+    description: Use /checkhacks ban to ban a player.
+    default: op
+  checkhacks.reload:
+    description: Use /checkhacks reload or /chreload.
+    default: op
+  checkhacks.results:
+    description: Receive check result notifications.
+    default: op
+  checkhacks.use:
+    description: Access to /checkhacks (parent permission).
+    default: op
+  checkhacks.*:
+    default: false
+    children:
+      checkhacks.check: true
+      checkhacks.ban: true
+      checkhacks.reload: true
+      checkhacks.results: true
